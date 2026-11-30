@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eva & Sergio | 24.04.2027</title>
+  <meta name="description" content="Acompáñanos a cruzar la meta más apasionante de nuestra vida. Eva y Sergio, 24 de abril de 2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Arimo:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a href="#inicio" class="brand">EVA <span>&</span> SERGIO</a><nav><a class="nav-confirm" href="#confirmacion">Confirmar</a><a href="#celebracion">La celebración</a><a href="#practica">Información práctica</a><a href="#alojamiento">Alojamiento</a><a href="#elche">Descubrir Elche</a></nav></header>
+<main>
+<section class="cover" id="inicio">
+  <div class="cover-image"><img src="assets/foto-portada.jpg" alt="Fotografía de Eva y Sergio" onerror="this.parentElement.classList.add('no-photo');this.remove()"></div>
+  <a class="button cover-button" href="#confirmacion">CONFIRMAR</a>
+</section>
+<section class="section intro" id="celebracion">
+  <p class="kicker">NUESTRO GRAN DÍA</p><h2>Nos vemos en la meta.</h2>
+  <p>Después de tantos kilómetros, aventuras y momentos compartidos, queremos celebrar nuestra historia con las personas que formáis parte de ella. Y nos hace muchísima ilusión que estés ahí.</p>
+  <div class="facts"><div><small>CUÁNDO</small><strong>24 abril 2027</strong><span>Sábado · 17.00 h</span><span class="door-time">Apertura de puertas 16.30 h</span></div><div><small>DÓNDE</small><strong><a class="fact-link" href="https://www.google.com/maps/search/?api=1&query=Finca+Hort+de+Nal+Elche" target="_blank" rel="noopener">Finca Hort de Nal</a></strong><span>Elche, Alicante</span></div><div><small>CONFIRMACIÓN</small><strong><a class="fact-link" href="#confirmacion">Antes del 25 de enero</a></strong><span>Formulario al final de esta página</span></div></div>
+</section>
+<section class="section practical" id="practica">
+<p class="kicker">INFORMACIÓN PRÁCTICA</p><h2>Todo lo que necesitas<br>para acompañarnos.</h2>
+<div class="practical-layout">
+<article class="main-practical"><span class="number">01</span><h3>La celebración y el parking</h3>
+<p>La ceremonia comenzará a las <strong>17.00 h</strong> en Finca Hort de Nal. Abriremos las puertas a las <strong>16.30 h</strong> para que podáis llegar con tiempo. Y un aviso importante: a las 17.00 h empieza la ceremonia… ¡que no se os escape la entrada del novio!</p>
+<p>Después continuaremos allí mismo con el cóctel, la cena y la fiesta. No tendremos que desplazarnos de la finca en ningún momento.</p>
+<p>Además, habrá espacio de sobra para aparcar dentro de la finca. Podréis dejar el coche allí durante la celebración y recogerlo al día siguiente, para disfrutar de la fiesta sin preocuparos por conducir.</p>
+<a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Finca+Hort+de+Nal+Elche" target="_blank" rel="noopener">Ver ubicación y ruta ↗</a></article>
+<div class="side-practical">
+<article id="alojamiento"><span class="number">02</span><h3>Dónde alojarse</h3><p>Si venís de fuera y os apetece quedaros en Elche, podéis consultar aquí los hoteles y alojamientos de la ciudad.</p><a class="text-link" href="https://www.google.com/maps/search/hoteles+en+Elche+Alicante/" target="_blank" rel="noopener">Consultar hoteles en Elche ↗</a></article>
+<article id="elche"><span class="number">03</span><h3>Descubrir Elche</h3><p>Si vais a pasar unos días por aquí, aprovechad para descubrir Elche: su Palmeral, su historia, su gastronomía y sus rincones con encanto.</p><a class="text-link" href="https://www.visitelche.com/" target="_blank" rel="noopener">Ideas para descubrir Elche ↗</a></article>
+</div></div></section>
+<section class="quote"><p class="script">La mejor parte del camino<br>es poder compartirlo.</p><small>EVA & SERGIO · 24.04.2027</small></section>
+<section class="section rsvp" id="confirmacion">
+  <p class="kicker">AHORA TE TOCA A TI</p><h2>¿Cruzas la meta<br>con nosotros?</h2>
+  <p class="rsvp-intro">Confírmanos si podrás acompañarnos. Si la invitación incluye a más personas, puedes añadirlas en el mismo formulario.</p>
+  <form id="rsvp-form">
+    <div class="panel"><h3>Persona de contacto</h3><div class="grid">
+      <label>Nombre y apellidos<input name="contactName" required></label><label>Correo electrónico<input name="email" type="email" required></label>
+      <label>Teléfono<input name="phone" type="tel"></label><label>Familia o grupo<input name="groupName" placeholder="Ej. Familia García"></label>
+    </div></div>
+    <div class="panel"><div class="guest-head"><div><h3>Componentes del equipo</h3><small>Una ficha por cada persona incluida en vuestra invitación.</small></div><button class="button button-outline" type="button" id="add">+ Añadir componente</button></div><div id="guests"></div></div>
+    <p class="privacy-note">Al enviar este formulario, los datos se utilizarán para gestionar vuestra asistencia y organizar la celebración. <a href="privacidad.html" target="_blank">Información de privacidad</a>.</p>
+    <button class="button button-submit" id="submit" type="submit">CONFIRMAR MI INSCRIPCIÓN</button><p id="message" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><p class="script">Sergio y Eva</p><small>24 · 04 · 2027 — ELCHE</small></footer>
+<template id="guest-template"><fieldset class="guest"><div class="guest-top"><legend>Componente del equipo <span class="number"></span></legend><button type="button" class="remove">Eliminar</button></div><div class="grid">
+<label>Nombre y apellidos<input name="fullName" required></label>
+<label>¿Tienes alergias o intolerancias?<select name="diet"><option value="No">No</option><option value="Sí">Sí</option></select></label>
+<label class="diet-extra hidden">Indica cuáles<textarea name="dietDetails"></textarea></label>
+<label>¿Necesitas alguna adaptación de accesibilidad?<textarea name="accessibility"></textarea></label>
+<label>¿Necesitarás información de alojamiento?<select name="accommodation"><option value="">Selecciona</option><option>Sí</option><option>No</option><option>No lo sé todavía</option></select></label>
+<div class="stay-field wide"><span class="field-label">Si vienes de fuera, ¿qué días tienes previsto quedarte en Elche?</span><div class="day-options">
+<label><input type="checkbox" name="stayDays" value="Jueves"> Jueves</label><label><input type="checkbox" name="stayDays" value="Viernes"> Viernes</label><label><input type="checkbox" name="stayDays" value="Sábado"> Sábado</label><label><input type="checkbox" name="stayDays" value="Domingo"> Domingo</label><label><input type="checkbox" name="stayDays" value="Lunes"> Lunes</label>
+</div></div>
+<label class="wide">Una canción que no pueda faltar<input name="song" placeholder="¡Queremos llenar la pista!"></label>
+<label class="wide">¿Hay algo más que debamos saber?<textarea name="notes"></textarea></label>
+</div></fieldset></template>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
