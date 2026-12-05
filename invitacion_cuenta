@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f101c">
+  <title>Eva y Sergio · Nuestra invitación</title>
+
+  <style>
+    :root {
+      --red: #8f101c;
+      --dark-red: #650b14;
+      --gold: #d9b77c;
+      --paper: #fffdf9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 16px;
+      background: radial-gradient(ellipse at center, #fffdf9, #eee5da);
+      font-family: Arial, sans-serif;
+      color: var(--red);
+    }
+
+    .scene {
+      width: 100%;
+      max-width: 850px;
+      min-height: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 15px;
+      animation: fadeIn 1s both;
+    }
+
+    .intro p {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ESCENARIO */
+
+    .envelope-area {
+      position: relative;
+      width: min(90vw, 600px);
+      height: 560px;
+      margin: 0 auto;
+    }
+
+    /* SOBRE */
+
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 330px;
+      bottom: 30px;
+      left: 0;
+      background: var(--red);
+      border-radius: 5px;
+      box-shadow: 0 22px 40px rgba(0,0,0,.2);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--dark-red);
+      border-radius: 5px;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: #951522;
+      clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%);
+      z-index: 4;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 66%;
+      background: #aa2633;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      z-index: 5;
+      animation: openFlap 1s 1.6s ease-in-out forwards;
+    }
+
+    .envelope-name {
+      position: absolute;
+      z-index: 6;
+      width: 100%;
+      top: 38%;
+      text-align: center;
+      color: #fff8ee;
+      font-family: Georgia, serif;
+      font-size: clamp(25px, 5vw, 36px);
+      font-style: italic;
+      animation: fadeOut .5s 1.7s forwards;
+    }
+
+    /* SELLO CON ROSA */
+
+    .seal {
+      position: absolute;
+      z-index: 7;
+      top: 48%;
+      left: 50%;
+      width: 82px;
+      height: 82px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, #c82b39, #720b17);
+      border: 3px double var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      animation: sealDisappear .5s 1.6s forwards;
+    }
+
+    .seal svg {
+      width: 48px;
+      height: 48px;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,.25));
+    }
+
+    /* POSTAL */
+
+    .postcard {
+      position: absolute;
+      z-index: 10;
+      width: min(78%, 470px);
+      aspect-ratio: 1748 / 1240;
+      left: 50%;
+      top: 45px;
+      opacity: 0;
+      transform: translate(-50%, 280px) scale(.8);
+      animation: postcardRise 1.5s 2.45s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      perspective: 1600px;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.24));
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: flipCard 1.4s 4.5s cubic-bezier(.2,.75,.2,1) forwards;
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .front {
+      transform: rotateY(0deg);
+    }
+
+    .back {
+      transform: rotateY(180deg);
+    }
+
+    .face img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    /* ENLACES */
+
+    .web-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 30px;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-align: center;
+      transition: background .25s, transform .25s;
+      animation: fadeIn 1s 5.8s both;
+    }
+
+    .web-link:hover {
+      background: var(--dark-red);
+      transform: translateY(-2px);
+    }
+
+    .replay {
+      margin-top: 18px;
+      border: none;
+      background: transparent;
+      color: var(--red);
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-decoration: underline;
+      animation: fadeIn 1s 6s both;
+    }
+
+    /* ANIMACIONES */
+
+    @keyframes openFlap {
+      to {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+    }
+
+    @keyframes sealDisappear {
+      to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.3);
+      }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; }
+    }
+
+    @keyframes postcardRise {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 280px) scale(.8);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    @keyframes flipCard {
+      to {
+        transform: rotateY(180deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* MÓVIL */
+
+    @media (max-width: 600px) {
+      .scene {
+        min-height: 650px;
+      }
+
+      .envelope-area {
+        height: 470px;
+      }
+
+      .envelope {
+        height: 260px;
+        bottom: 20px;
+      }
+
+      .postcard {
+        width: 88%;
+        top: 25px;
+      }
+
+      .seal {
+        width: 68px;
+        height: 68px;
+      }
+
+      .seal svg {
+        width: 40px;
+        height: 40px;
+      }
+
+      .web-link {
+        margin-top: 5px;
+        padding: 14px 20px;
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-flap,
+      .seal,
+      .envelope-name,
+      .postcard,
+      .card-inner,
+      .intro,
+      .web-link,
+      .replay {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+      }
+
+      .postcard {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .card-inner {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="scene">
+
+    <div class="intro">
+      <p>Una invitación especial para ti</p>
+    </div>
+
+    <div class="envelope-area">
+
+      <div class="envelope">
+
+        <div class="envelope-back"></div>
+
+        <div class="envelope-front"></div>
+
+        <div class="envelope-flap"></div>
+
+        <div class="envelope-name">Eva &amp; Sergio</div>
+
+        <div class="seal">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Rosa roja">
+            <path d="M51 61 C47 73 43 82 40 91" fill="none" stroke="#47713d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M46 76 C31 65 23 73 27 81 C36 84 42 80 46 76Z" fill="#47713d"/>
+            <path d="M48 83 C58 70 70 73 68 82 C62 88 54 87 48 83Z" fill="#47713d"/>
+            <path d="M50 62 C27 60 17 45 27 28 C36 11 64 10 76 29 C88 49 67 64 50 62Z" fill="#b10f25"/>
+            <path d="M49 53 C31 49 29 34 39 25 C49 16 67 24 68 37 C69 47 59 56 49 53Z" fill="#e52c3b"/>
+            <path d="M49 43 C43 39 45 29 54 28 C63 27 65 38 59 44 C55 48 51 47 49 43Z" fill="#8f101c"/>
+            <path d="M49 43 C39 42 35 50 42 57 C50 64 63 58 64 49" fill="none" stroke="#f36a70" stroke-width="3" stroke-linecap="round"/>
+            <path d="M30 30 C35 18 49 14 60 18" fill="none" stroke="#f36a70" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- POSTAL CON LAS DOS CARAS -->
+
+      <div class="postcard">
+        <div class="card">
+          <div class="card-inner">
+
+            <section class="face front">
+              <img
+                src="assets/INVITACION-POR-DELANTE.png"
+                alt="Anverso de la invitación de Eva y Sergio"
+              >
+            </section>
+
+            <section class="face back">
+              <img
+                src="assets/inv.con cuenta.png"
+                alt="Reverso de la invitación de Eva y Sergio"
+              >
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <a class="web-link" href="index.html">
+      DESCUBRE NUESTRA BODA ↗
+    </a>
+
+    <button class="replay" onclick="location.reload()">
+      Volver a ver la invitación
+    </button>
+
+  </main>
+
+</body>
+</html>
